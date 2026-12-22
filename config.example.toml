@@ -1,0 +1,22 @@
+# Declarative configuration for Yoke (local AI agent harness)
+
+endpoint = "http://127.0.0.1:8080/v1"
+# api_key = "optional-local-key"
+model = "local-model"
+temperature = 0.2
+max_tokens = 8192
+ctx_size = 32768
+
+max_iterations = 50
+max_parse_retries = 3
+tool_timeout_secs = 30
+max_tool_output_bytes = 16384
+
+# Per-tool output cap overrides (bytes, 1024..=131072).
+# Example: give run_shell a 64 KiB budget so long command output is not truncated.
+# [tool_output_caps]
+# run_shell = 65536
+
+policy = "ask_write_exec"
+db_path = ".yoke/sessions.db"
+searxng_url = "http://127.0.0.1:8888"
